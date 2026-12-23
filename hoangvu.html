@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas ❤️ Món Quà Cho Vợ</title>
+  <link rel="stylesheet" href="hoangvu.css">
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <main class="login-wrapper">
+    <div class="brand-badge">🎄 MERRY CHRISTMAS 🎄</div>
+    <h1 class="hero-title">Thối</h1>
+
+    <form class="login-card" id="loginForm">
+      <p class="card-subtitle">Merry Christmas my lovely wife ✨</p>
+
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Tên Của Vợ" required>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="password" placeholder="Ngày Sinh Em " required>
+      </div>
+
+      <button type="submit" class="btn-login">Mở Quà Giáng Sinh 🎁</button>
+    </form>
+  </main>
+
+  <script src="hoangvu.js"></script>
+<audio id="bgMusic" loop preload="auto">
+  <source src="nhacnen.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 15px; border-radius: 20px; border: none; background: #ff4d6d; color: white; cursor: pointer;">
+  🔇 Bật nhạc
+</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  function updateBtn() {
+    btn.innerHTML = music.paused ? "🔇 Bật nhạc" : "🔊 Tắt nhạc";
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().then(updateBtn).catch((err) => console.log("Lỗi phát nhạc:", err));
+    } else {
+      music.pause();
+      updateBtn();
+    }
+  }
+
+  // Click lần đầu vào trang sẽ tự phát (trừ khi vừa bấm đúng nút bật/tắt)
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#musicBtn")) return;
+    if (music.paused) {
+      music.play().then(updateBtn).catch(() => {});
+    }
+  }, { once: true });
+</script>
+<!-- Màn hình Intro -->
+<div id="intro-overlay">
+  <div class="intro-content">
+    <div id="intro-percent">1%</div>
+    <div class="intro-sub">Đang chuẩn bị món quà cho Thối... ❤️</div>
+  </div>
+  <canvas id="heart-canvas"></canvas>
+</div>
+</body>
+</html>

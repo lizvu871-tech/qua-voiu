@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngày Chúng Mình Quen Nhau ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.2), transparent 50%),
+        linear-gradient(155deg, #1a0b2e 0%, #3b0d38 50%, #1d1135 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .heart-float {
+      position: fixed;
+      bottom: -20px;
+      color: rgba(255, 182, 193, 0.75);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-108vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .anniv-card {
+      position: relative;
+      z-index: 5;
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: rgba(244, 63, 94, 0.28);
+      border: 1px solid rgba(253, 164, 175, 0.5);
+      color: #fecdd3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .start-date-text {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .couple-avatar {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fda4af;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 440px) {
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .time-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      display: block;
+    }
+
+    .time-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .story-box {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      text-decoration: none;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .btn-nav:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-back-tree {
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    .btn-final-page {
+      background: #ffffff;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <main class="anniv-card">
+    <span class="tag-pill">OUR ANNIVERSARY ❤️</span>
+    <h1>Ngày Chúng Mình Quen Nhau</h1>
+    <p class="start-date-text" id="startDateLabel">Bắt đầu từ: 07/12/2022</p>
+
+    <img class="couple-avatar" src="anh4.jpg" alt="Ảnh hai vợ chồng" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80'">
+
+    <div class="counter-grid">
+      <div class="time-box">
+        <span class="time-num" id="days">0</span>
+        <span class="time-label">Ngày</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="hours">00</span>
+        <span class="time-label">Giờ</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="minutes">00</span>
+        <span class="time-label">Phút</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="seconds">00</span>
+        <span class="time-label">Giây</span>
+      </div>
+    </div>
+
+    <div class="story-box">
+      Từ ngày quen nhau đến hôm nay, mỗi khoảnh khắc có vợ đều là điều đặc biệt nhất với anh. Chúc hai mình có thật nhiều mùa Giáng sinh và nhiều năm tháng nữa cùng đi chung một con đường nhé! ✨🎄
+    </div>
+
+    <div class="action-row">
+      <a class="btn-nav btn-back-tree" href="trangchu.html">← Về trang chủ</a>
+      <a class="btn-nav btn-final-page" href="cuoicung.html">Cuối cùng →</a>
+    </div>
+  </main>
+  <audio id="bgMusic" loop preload="auto">
+  <source src="nhac.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 15px; border-radius: 20px; border: none; background: #ff4d6d; color: white; cursor: pointer;">
+  🔇 Bật nhạc
+</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  function updateBtn() {
+    btn.innerHTML = music.paused ? "🔇 Bật nhạc" : "🔊 Tắt nhạc";
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().then(updateBtn).catch((err) => console.log("Lỗi phát nhạc:", err));
+    } else {
+      music.pause();
+      updateBtn();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#musicBtn")) return;
+    if (music.paused) {
+      music.play().then(updateBtn).catch(() => {});
+    }
+  }, { once: true });
+</script>
+
+  <script>
+    const START_DATE_STR = "2022-12-07T00:00:00";
+
+    function formatDateVN(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      return `Bắt đầu từ: ${day}/${month}/${year}`;
+    }
+
+    function updateCounter() {
+      const start = new Date(START_DATE_STR).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    document.getElementById("startDateLabel").textContent = formatDateVN(START_DATE_STR);
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    function spawnHeart() {
+      const h = document.createElement("div");
+      h.className = "heart-float";
+      h.textContent = Math.random() > 0.35 ? "❤" : "✨";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (Math.random() * 12 + 12) + "px";
+      const dur = Math.random() * 4 + 5;
+      h.style.animationDuration = dur + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }
+
+    setInterval(spawnHeart, 380);
+  </script>
+</body>
+</html>

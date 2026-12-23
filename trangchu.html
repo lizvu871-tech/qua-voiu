@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas ❤️ Món Quà Nhỏ Tặng Vợ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #eef7ff 0%, #d6ebff 55%, #c2e0ff 100%);
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #ffffff;
+      font-size: 16px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .christmas-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #16325c;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 22px;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    @media (max-width: 520px) {
+      .christmas-title {
+        font-size: 21px;
+        letter-spacing: 1px;
+      }
+    }
+
+    .passcode-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(22, 50, 92, 0.14);
+      border: 2px solid #ffffff;
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      max-width: 560px;
+      width: 100%;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    @media (max-width: 540px) {
+      .passcode-card {
+        flex-direction: column;
+        max-width: 340px;
+        padding: 18px;
+      }
+    }
+
+    .photo-frame {
+      width: 210px;
+      height: 275px;
+      border-radius: 14px;
+      border: 4px solid #7c4a21;
+      box-shadow: inset 0 0 0 2px #d9a05b, 0 6px 16px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #f3e8dd;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .keypad-section {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .code-display {
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(180deg, #f8fbff, #e6f0fa);
+      border: 2.5px solid #c99649;
+      border-radius: 12px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 14px;
+      margin-bottom: 18px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #4a6b94;
+      letter-spacing: 4px;
+    }
+
+    .code-display.shake {
+      animation: shake 0.35s ease;
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 230px;
+    }
+
+    .key-btn {
+      height: 44px;
+      border-radius: 22px;
+      border: 1px solid #e2e8f0;
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.07);
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .key-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+    }
+
+    .key-btn:active {
+      transform: scale(0.94);
+    }
+
+    .key-clear {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    .key-back {
+      color: #2563eb;
+      font-size: 15px;
+    }
+
+    .hint-text {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .letter-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 28px 24px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(22, 50, 92, 0.18);
+      border: 2px solid #ffffff;
+      z-index: 3;
+      animation: popUp 0.45s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .letter-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #c99649;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .letter-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 12px;
+    }
+
+    .letter-message {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #334155;
+      background-color: #fff8f6;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px dashed #fca5a5;
+      margin-bottom: 18px;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-lock-again {
+      background-color: #16325c;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-continue {
+      background-color: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .btn-continue:hover {
+      filter: brightness(1.08);
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="christmas-title">❄ MERRY CHRISTMAS ❄</h1>
+
+  <div class="passcode-card" id="lockScreen">
+    <div class="photo-frame">
+      <img src="vo.jpg" alt="Ảnh của vợ" onerror="this.onerror=null; this.src='anh.jpg';">
+    </div>
+
+    <div class="keypad-section">
+      <div class="code-display" id="codeDisplay">
+        <span>•</span><span>•</span><span>•</span><span>•</span>
+      </div>
+
+      <div class="keypad-grid">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+
+        <button class="key-btn key-clear" onclick="clearCode()">C</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn key-back" onclick="backspaceCode()">⌫</button>
+      </div>
+
+      <p class="hint-text" id="hintText">Gợi ý: Ngày lễ Giáng Sinh (4 số)</p>
+    </div>
+  </div>
+
+  <div class="letter-card" id="letterScreen">
+    <img class="letter-photo" src="anh1.jpg" alt="Vợ yêu" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=500&q=80'">
+    <h2 class="letter-heading">Giáng Sinh An Lành Nhé Vợ Yêu ❤️</h2>
+    <div class="letter-message">
+      Cảm ơn vợ đã luôn ở bên cạnh, yêu thương và đồng hành cùng anh trong suốt thời gian qua. <br><br>
+      Chúc vợ một mùa Giáng sinh thật ấm áp, luôn xinh đẹp, rạng rỡ và hạnh phúc mỗi ngày. Yêu vợ rất nhiều! 🎄✨
+    </div>
+    <div class="card-buttons">
+      <button class="btn-lock-again" onclick="resetLock()">Khóa lại màn hình</button>
+      <button class="btn-continue" onclick="goNextPage()">Tiếp tục →</button>
+    </div>
+  </div>
+<audio id="bgMusic" loop preload="auto">
+  <source src="nhec.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 15px; border-radius: 20px; border: none; background: #ff4d6d; color: white; cursor: pointer;">
+  🔇 Bật nhạc
+</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  function updateBtn() {
+    btn.innerHTML = music.paused ? "🔇 Bật nhạc" : "🔊 Tắt nhạc";
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().then(updateBtn).catch((err) => console.log("Lỗi phát nhạc:", err));
+    } else {
+      music.pause();
+      updateBtn();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#musicBtn")) return;
+    if (music.paused) {
+      music.play().then(updateBtn).catch(() => {});
+    }
+  }, { once: true });
+</script>
+  <script>
+    const SECRET_PASSCODE = "2512";
+    const NEXT_PAGE_URL = "tieptuc.html";
+
+    let currentInput = "";
+
+    function updateDisplay() {
+      const display = document.getElementById("codeDisplay");
+      let html = "";
+      for (let i = 0; i < 4; i++) {
+        if (i < currentInput.length) {
+          html += `<span>${currentInput[i]}</span>`;
+        } else {
+          html += `<span>•</span>`;
+        }
+      }
+      display.innerHTML = html;
+    }
+
+    function pressKey(digit) {
+      if (currentInput.length >= 4) return;
+      currentInput += digit;
+      updateDisplay();
+
+      if (currentInput.length === 4) {
+        setTimeout(checkPasscode, 220);
+      }
+    }
+
+    function clearCode() {
+      currentInput = "";
+      updateDisplay();
+    }
+
+    function backspaceCode() {
+      currentInput = currentInput.slice(0, -1);
+      updateDisplay();
+    }
+
+    function checkPasscode() {
+      const display = document.getElementById("codeDisplay");
+      const hint = document.getElementById("hintText");
+
+      if (currentInput === SECRET_PASSCODE) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("letterScreen").style.display = "block";
+      } else {
+        display.classList.add("shake");
+        hint.textContent = "Sai mật mã rồi vợ ơi, thử lại nhé! ❤️";
+        hint.style.color = "#dc2626";
+
+        setTimeout(() => {
+          display.classList.remove("shake");
+          currentInput = "";
+          updateDisplay();
+        }, 450);
+      }
+    }
+
+    function resetLock() {
+      currentInput = "";
+      updateDisplay();
+      document.getElementById("hintText").textContent = "Gợi ý: Ngày lễ Giáng Sinh (4 số)";
+      document.getElementById("hintText").style.color = "#64748b";
+      document.getElementById("letterScreen").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    function goNextPage() {
+      window.location.href = NEXT_PAGE_URL;
+    }
+
+    function createSnowflake() {
+      const snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.textContent = ["❄", "❅", "❆", "•"][Math.floor(Math.random() * 4)];
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+      snow.style.opacity = Math.random() * 0.7 + 0.3;
+      const duration = Math.random() * 4 + 4;
+      snow.style.animationDuration = duration + "s";
+
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), duration * 1000);
+    }
+
+    setInterval(createSnowflake, 250);
+  </script>
+</body>
+</html>

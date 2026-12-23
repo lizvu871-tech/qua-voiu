@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngày Quen Nhau & Cây Thông Xoay 3D ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #071324 0%, #12294a 62%, #dcebf7 62.1%, #c6def2 100%);
+      color: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 14px 24px;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #ffffff;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 30;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) rotate(360deg);
+      }
+    }
+
+    /* ==========================================
+       MÀN HÌNH NHẬP MẬT MÃ 4 SỐ
+       ========================================== */
+    .lock-screen {
+      min-height: calc(100vh - 42px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    .lock-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fde68a;
+      text-align: center;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .passcode-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e293b;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      max-width: 540px;
+      width: 100%;
+    }
+
+    @media (max-width: 540px) {
+      .passcode-card {
+        flex-direction: column;
+        max-width: 340px;
+      }
+    }
+
+    .couple-lock-photo {
+      width: 200px;
+      height: 260px;
+      border-radius: 14px;
+      border: 4px solid #854d27;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f1f5f9;
+    }
+
+    .couple-lock-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .keypad-col {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .code-box {
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+      border: 2.5px solid #d4a359;
+      background: #f0f7ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-family: 'Courier New', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 16px;
+    }
+
+    .code-box.shake {
+      animation: shake 0.35s ease;
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .key-btn {
+      height: 42px;
+      border-radius: 21px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .key-btn:hover { background: #e0f2fe; }
+    .key-btn:active { transform: scale(0.94); }
+    .key-c { color: #dc2626; }
+    .key-del { color: #2563eb; }
+
+    .lock-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #475569;
+      text-align: center;
+    }
+
+    /* ==========================================
+       NỘI DUNG CÂY THÔNG XOAY 3D (GIỮ NGUYÊN)
+       ========================================== */
+    .main-tree-content {
+      display: none;
+      width: 100%;
+      min-height: calc(100vh - 42px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .scene-header {
+      text-align: center;
+      z-index: 10;
+    }
+
+    .scene-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fde68a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .scene-header p {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .stage-3d {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 530px;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin: 4px auto;
+    }
+
+    .tree-3d-rotator {
+      position: relative;
+      width: 390px;
+      height: 500px;
+      transform-style: preserve-3d;
+      animation: treeSwing3D 9s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 6;
+      cursor: pointer;
+    }
+
+    @media (max-width: 540px) {
+      .stage-3d {
+        height: 460px;
+      }
+      .tree-3d-rotator {
+        transform: scale(0.84);
+        transform-origin: bottom center;
+      }
+    }
+
+    .tree-3d-rotator.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes treeSwing3D {
+      0%   { transform: rotateY(-24deg) rotateZ(-0.6deg); }
+      50%  { transform: rotateY(24deg) rotateZ(0.6deg); }
+      100% { transform: rotateY(-24deg) rotateZ(-0.6deg); }
+    }
+
+    .top-glow-orb {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #fef08a 45%, #facc15 80%);
+      box-shadow: 0 0 32px #fde047, 0 0 65px rgba(250, 204, 21, 0.85);
+      margin-bottom: -16px;
+      z-index: 10;
+      transform: translateZ(20px);
+    }
+
+    .cone-layer {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      position: relative;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.38));
+    }
+
+    .layer-1 {
+      border-width: 0 84px 115px 84px;
+      border-color: transparent transparent #16803c transparent;
+      z-index: 8;
+      transform: translateZ(12px);
+    }
+
+    .layer-2 {
+      border-width: 0 126px 145px 126px;
+      border-color: transparent transparent #156d34 transparent;
+      margin-top: -58px;
+      z-index: 7;
+      transform: translateZ(8px);
+    }
+
+    .layer-3 {
+      border-width: 0 168px 175px 168px;
+      border-color: transparent transparent #12582a transparent;
+      margin-top: -64px;
+      z-index: 6;
+      transform: translateZ(4px);
+    }
+
+    .tree-base {
+      width: 58px;
+      height: 42px;
+      background: linear-gradient(90deg, #4a2c16, #784723, #4a2c16);
+      border-radius: 0 0 8px 8px;
+      z-index: 5;
+    }
+
+    .garland-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-bottom-color: #eab308;
+      border-left-color: #facc15;
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .ring-1 {
+      width: 205px;
+      height: 54px;
+      top: 165px;
+      transform: rotate(12deg) translateZ(18px);
+    }
+
+    .ring-2 {
+      width: 280px;
+      height: 66px;
+      top: 270px;
+      transform: rotate(10deg) translateZ(22px);
+    }
+
+    .ring-3 {
+      width: 345px;
+      height: 76px;
+      top: 375px;
+      transform: rotate(9deg) translateZ(26px);
+    }
+
+    .photo-pin {
+      position: absolute;
+      width: 72px;
+      height: 82px;
+      background: #ffffff;
+      padding: 4px 4px 11px;
+      border-radius: 5px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.42);
+      z-index: 12;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .photo-pin:hover {
+      transform: scale(1.25) translateZ(40px) !important;
+      z-index: 20;
+    }
+
+    .photo-pin img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .pin-1 { top: 132px; left: 152px; transform: translateZ(24px) rotate(-6deg); }
+    .pin-2 { top: 220px; left: 102px; transform: translateZ(26px) rotate(8deg); }
+    .pin-3 { top: 232px; right: 102px; transform: translateZ(26px) rotate(-7deg); }
+    .pin-4 { top: 325px; left: 158px; transform: translateZ(28px) rotate(5deg); }
+
+    .ornament-ball {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      z-index: 11;
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.4), 0 0 8px rgba(255,255,255,0.45);
+    }
+
+    .ball-1 { top: 155px; left: 225px; background: #ef4444; transform: translateZ(22px); }
+    .ball-2 { top: 260px; left: 192px; background: #3b82f6; transform: translateZ(24px); }
+    .ball-3 { top: 288px; right: 132px; background: #f59e0b; transform: translateZ(24px); }
+    .ball-4 { top: 372px; left: 105px; background: #ec4899; transform: translateZ(26px); }
+    .ball-5 { top: 382px; right: 110px; background: #22c55e; transform: translateZ(26px); }
+
+    .gifts-floor {
+      position: absolute;
+      bottom: 6px;
+      display: flex;
+      gap: 12px;
+      z-index: 13;
+      transform: translateZ(22px);
+    }
+
+    .gift-item {
+      width: 42px;
+      height: 34px;
+      border-radius: 5px;
+      position: relative;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    .gift-item::before {
+      content: "";
+      position: absolute;
+      inset: 0 16px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .g-red { background: #dc2626; }
+    .g-blue { background: #2563eb; }
+    .g-yellow { background: #eab308; }
+
+    .snowman-area {
+      position: absolute;
+      right: 8px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+
+    .bubble-msg {
+      background: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 150px;
+      text-align: center;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+      cursor: pointer;
+    }
+
+    .sm-head {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: relative;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    .sm-hat {
+      width: 36px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 3px;
+      position: absolute;
+      top: -4px;
+      left: 2px;
+    }
+
+    .sm-body {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      margin-top: -6px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sm-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e293b;
+    }
+
+    .bottom-controls {
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e293b;
+      border-radius: 18px;
+      padding: 14px 18px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      z-index: 15;
+    }
+
+    .bottom-controls p {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      border: none;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      transition: filter 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-toggle-spin {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-lock-screen {
+      background: #16325c;
+      color: #ffffff;
+    }
+
+    .btn-next-wall {
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    /* ==========================================
+       LIGHTBOX PHÓNG TO ẢNH KỶ NIỆM + LED CHẠY
+       ========================================== */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 2000;
+      cursor: zoom-out;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      position: relative;
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 14px;
+      max-width: min(92vw, 680px);
+      max-height: 88vh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      cursor: default;
+      animation: zoomInPhoto 0.18s ease-out;
+    }
+
+    @keyframes zoomInPhoto {
+      from { transform: scale(0.86); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    @property --led-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .lightbox-card.led-active {
+      border: 4px solid transparent;
+      background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+          from var(--led-angle),
+          #ff4d6d 0deg 45deg,
+          #fde047 45deg 90deg,
+          #38bdf8 90deg 135deg,
+          #4ade80 135deg 180deg,
+          #f472b6 180deg 225deg,
+          #facc15 225deg 270deg,
+          #22d3ee 270deg 315deg,
+          #fb7185 315deg 360deg
+        ) border-box;
+      box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.75),
+        0 0 36px rgba(255, 77, 109, 0.45),
+        0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: zoomInPhoto 0.18s ease-out, ledChase 2.4s linear infinite;
+    }
+
+    @keyframes ledChase {
+      to {
+        --led-angle: 360deg;
+      }
+    }
+
+    @supports not (background: paint(something)) {
+      .lightbox-card.led-active {
+        animation: zoomInPhoto 0.18s ease-out, ledHueFallback 3s linear infinite;
+      }
+    }
+
+    @keyframes ledHueFallback {
+      to {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    .lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-close:hover {
+      filter: brightness(1.12);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH NHẬP MẬT MÃ 4 SỐ -->
+  <section class="lock-screen" id="lockScreen">
+    <h1 class="lock-title">NHẬP MẬT MÃ MỞ QUÀ ❤️</h1>
+
+    <div class="passcode-card">
+      <div class="couple-lock-photo">
+        <img src="anh1.jpg" alt="Ảnh hai đứa" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'">
+      </div>
+
+      <div class="keypad-col">
+        <div class="code-box" id="codeDisplay">
+          <span>•</span><span>•</span><span>•</span><span>•</span>
+        </div>
+
+        <div class="keys-grid">
+          <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+          <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+          <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+
+          <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+          <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+          <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+
+          <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+          <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+          <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+
+          <button type="button" class="key-btn key-c" onclick="clearDigits()">C</button>
+          <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+          <button type="button" class="key-btn key-del" onclick="deleteDigit()">⌫</button>
+        </div>
+
+        <p class="lock-hint" id="lockHint">Không Nhớ Tát Cho</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÂY THÔNG XOAY 3D (GIỮ NGUYÊN CODE CỦA BẠN) -->
+  <div class="main-tree-content" id="mainTreeContent">
+    <div class="scene-header">
+      <h1>🎄 MERRY CHRISTMAS MY LOVE 🎄</h1>
+      <p id="daysCounterText">Đã bên nhau 1479 ngày • Mãi yêu vợ ❤️</p>
+    </div>
+
+    <div class="stage-3d">
+      <div class="tree-3d-rotator" id="treeRotator" onclick="toggleTreeSpin()" title="Bấm để tạm dừng hoặc xoay tiếp">
+        <div class="top-glow-orb"></div>
+        <div class="cone-layer layer-1"></div>
+        <div class="cone-layer layer-2"></div>
+        <div class="cone-layer layer-3"></div>
+        <div class="tree-base"></div>
+
+        <div class="garland-ring ring-1"></div>
+        <div class="garland-ring ring-2"></div>
+        <div class="garland-ring ring-3"></div>
+
+        <div class="photo-pin pin-1" onclick="openPhotoLightbox(event, this)" title="Bấm để phóng to">
+          <img src="anh5.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=300&q=80'">
+        </div>
+        <div class="photo-pin pin-2" onclick="openPhotoLightbox(event, this)" title="Bấm để phóng to">
+          <img src="anh2.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=300&q=80'">
+        </div>
+        <div class="photo-pin pin-3" onclick="openPhotoLightbox(event, this)" title="Bấm để phóng to">
+          <img src="anh3.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=300&q=80'">
+        </div>
+        <div class="photo-pin pin-4" onclick="openPhotoLightbox(event, this)" title="Bấm để phóng to">
+          <img src="anh4.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=300&q=80'">
+        </div>
+
+        <span class="ornament-ball ball-1"></span>
+        <span class="ornament-ball ball-2"></span>
+        <span class="ornament-ball ball-3"></span>
+        <span class="ornament-ball ball-4"></span>
+        <span class="ornament-ball ball-5"></span>
+
+        <div class="gifts-floor">
+          <div class="gift-item g-red"></div>
+          <div class="gift-item g-blue"></div>
+          <div class="gift-item g-yellow"></div>
+        </div>
+      </div>
+
+      <div class="snowman-area">
+        <div class="bubble-msg" id="snowmanBubble" onclick="cycleSnowmanMsg()">Hãy mở quà để xem lời nhắn ☃️</div>
+        <div class="sm-head">
+          <div class="sm-hat"></div>
+        </div>
+        <div class="sm-body">
+          <span class="sm-dot"></span>
+          <span class="sm-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <p>Bấm vào cây thông để dừng/xoay, bấm vào ảnh để phóng to, bấm người tuyết để đổi lời nhắn, hoặc bấm <strong>Tiếp theo</strong> để qua trang mới nhé! ❤️</p>
+      <div class="btn-group">
+        <button type="button" class="ctrl-btn btn-toggle-spin" id="spinBtnText" onclick="toggleTreeSpin()">Tạm dừng xoay</button>
+        <button type="button" class="ctrl-btn btn-lock-screen" onclick="lockAgain()">Khóa lại màn hình</button>
+        <a class="ctrl-btn btn-next-wall" href="tieptheo.html">Tiếp theo →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHUNG PHÓNG TO ẢNH -->
+  <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closePhotoLightbox()" aria-label="Đóng">×</button>
+      <img id="lightboxImg" src="" alt="Ảnh phóng to">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="nhac.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; padding: 10px 15px; border-radius: 20px; border: none; background: #ff4d6d; color: white; cursor: pointer;">
+    🔇 Bật nhạc
+  </button>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+
+    function updateBtn() {
+      btn.innerHTML = music.paused ? "🔇 Bật nhạc" : "🔊 Tắt nhạc";
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(updateBtn).catch((err) => console.log("Lỗi phát nhạc:", err));
+      } else {
+        music.pause();
+        updateBtn();
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#musicBtn")) return;
+      if (music.paused) {
+        music.play().then(updateBtn).catch(() => {});
+      }
+    }, { once: true });
+  </script>
+
+  <script>
+    // ĐỔI MẬT MÃ 4 SỐ TẠI ĐÂY (VD: 1712)
+    const PASSCODE_4_SO = "0712";
+    const NGAY_QUEN_NHAU_ISO = "2022-12-17";
+
+    const snowmanMessages = [
+      "Hãy mở quà để xem lời nhắn ☃️",
+      "Chúc vợ Giáng sinh thật nhiều niềm vui!",
+      "Cảm ơn vợ vì đã luôn bên cạnh anh ❤️",
+      "Mãi yêu thương và nắm tay nhau nhé!"
+    ];
+    let msgIdx = 0;
+    let inputCode = "";
+
+    function renderCodeBoxes() {
+      const box = document.getElementById("codeDisplay");
+      let out = "";
+      for (let i = 0; i < 4; i++) {
+        out += i < inputCode.length ? `<span>${inputCode[i]}</span>` : `<span>•</span>`;
+      }
+      box.innerHTML = out;
+    }
+
+    function pressDigit(d) {
+      if (inputCode.length >= 4) return;
+      inputCode += d;
+      renderCodeBoxes();
+      if (inputCode.length === 4) {
+        setTimeout(verifyCode, 200);
+      }
+    }
+
+    function clearDigits() {
+      inputCode = "";
+      renderCodeBoxes();
+    }
+
+    function deleteDigit() {
+      inputCode = inputCode.slice(0, -1);
+      renderCodeBoxes();
+    }
+
+    function verifyCode() {
+      const box = document.getElementById("codeDisplay");
+      const hint = document.getElementById("lockHint");
+
+      if (inputCode === PASSCODE_4_SO) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainTreeContent").style.display = "flex";
+      } else {
+        box.classList.add("shake");
+        hint.textContent = "Sai mật mã rồi vợ ơi, thử lại nhé!";
+        hint.style.color = "#dc2626";
+        setTimeout(() => {
+          box.classList.remove("shake");
+          inputCode = "";
+          renderCodeBoxes();
+        }, 420);
+      }
+    }
+
+    function lockAgain() {
+      inputCode = "";
+      renderCodeBoxes();
+      document.getElementById("lockHint").textContent = "Gợi ý: Nhập mật mã 4 số (VD: 1712)";
+      document.getElementById("lockHint").style.color = "#475569";
+      document.getElementById("mainTreeContent").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    function updateDaysText() {
+      const start = new Date(NGAY_QUEN_NHAU_ISO);
+      if (isNaN(start.getTime())) return;
+      const now = new Date();
+      const diffDays = Math.max(1, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      document.getElementById("daysCounterText").textContent = `Đã bên nhau ${diffDays} ngày • Mãi yêu vợ ❤️`;
+    }
+
+    function toggleTreeSpin() {
+      const rotator = document.getElementById("treeRotator");
+      const btn = document.getElementById("spinBtnText");
+      rotator.classList.toggle("paused");
+      btn.textContent = rotator.classList.contains("paused") ? "Tiếp tục xoay" : "Tạm dừng xoay";
+    }
+
+    function cycleSnowmanMsg() {
+      msgIdx = (msgIdx + 1) % snowmanMessages.length;
+      document.getElementById("snowmanBubble").textContent = snowmanMessages[msgIdx];
+    }
+
+    function openPhotoLightbox(event, pinEl) {
+      event.stopPropagation();
+      const imgEl = pinEl.querySelector("img");
+      if (!imgEl) return;
+
+      const lightbox = document.getElementById("photoLightbox");
+      const lightboxCard = lightbox.querySelector(".lightbox-card");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const caption = document.getElementById("lightboxCaption");
+
+      lightboxImg.src = imgEl.currentSrc || imgEl.src;
+      lightboxImg.alt = imgEl.alt || "Ảnh kỷ niệm";
+      caption.textContent = imgEl.alt || "Ảnh kỷ niệm";
+
+      lightboxCard.classList.remove("led-active");
+      void lightboxCard.offsetWidth;
+      lightboxCard.classList.add("led-active");
+
+      lightbox.classList.add("open");
+    }
+
+    function closePhotoLightbox() {
+      const lightbox = document.getElementById("photoLightbox");
+      const lightboxCard = lightbox.querySelector(".lightbox-card");
+      lightboxCard.classList.remove("led-active");
+      lightbox.classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closePhotoLightbox();
+    });
+
+    function createSnow() {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = Math.random() > 0.4 ? "❄" : "•";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 11 + 10) + "px";
+      flake.style.opacity = (Math.random() * 0.6 + 0.35).toFixed(2);
+      const time = Math.random() * 4 + 4;
+      flake.style.animationDuration = time + "s";
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), time * 1000);
+    }
+
+    updateDaysText();
+    setInterval(createSnow, 250);
+  </script>
+</body>
+</html>

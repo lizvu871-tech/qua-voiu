@@ -1,0 +1,290 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 215, 130, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.28), transparent 50%),
+    linear-gradient(160deg, #0b1d33 0%, #132e4a 55%, #1d162b 100%);
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.88);
+  animation: snowFall linear infinite;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes snowFall {
+  to {
+    transform: translateY(108vh) rotate(360deg);
+  }
+}
+
+.login-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 223, 145, 0.45);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.hero-title {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #fca5a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+}
+
+.login-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-subtitle {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fffbeb;
+  margin-bottom: 2px;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.4);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.btn-login:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.btn-login:active {
+  transform: scale(0.98);
+}
+
+/* Intro trái tim + đếm % */
+#intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #241426 0%, #0b0f19 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#intro-overlay.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+#intro-percent {
+  font-size: clamp(80px, 15vw, 150px);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 42, 85, 0.75);
+  letter-spacing: -2px;
+}
+
+.intro-sub {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffe5ec;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+#heart-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 2 ô đăng nhập: viền lead chạy dịu + đổ bóng nhạt + nở to + nổi chữ trơn */
+.lead-input-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 13px;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 42, 85, 0.18),
+    rgba(255, 117, 143, 0.45),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 42, 85, 0.18)
+  );
+  background-size: 300% 100%;
+  animation: borderRunSoft 2.4s linear infinite;
+  box-shadow:
+    0 0 8px rgba(255, 42, 85, 0.24),
+    0 0 16px rgba(255, 0, 60, 0.12);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    margin 0.24s ease;
+    @keyframes borderRunSoft {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+}
+
+.lead-input-wrap.fast {
+  animation-duration: 1s;
+}
+
+.lead-input-wrap > input {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 11px;
+  background: #f2f4f7 !important;
+  color: #18181b !important;
+  padding: 14px 16px !important;
+  font-size: 14.5px !important;
+  transition: padding 0.24s ease, font-size 0.24s ease, background 0.24s ease;
+}
+
+.lead-floating-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #6b7280;
+  white-space: nowrap;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transition:
+    top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    font-size 0.22s ease,
+    color 0.22s ease;
+}
+
+.lead-input-wrap.active {
+  transform: scale(1.03);
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+  box-shadow:
+    0 0 10px rgba(255, 42, 85, 0.35),
+    0 0 20px rgba(255, 0, 60, 0.18);
+}
+
+.lead-input-wrap.active > input {
+  padding: 23px 16px 9px !important;
+  background: #ffffff !important;
+}
+
+.lead-input-wrap.active .lead-floating-label {
+  top: 7px;
+  left: 16px;
+  transform: translateY(0);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-shadow:
+    0 0 6px rgba(15, 23, 42, 0.75),
+    0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow: none;
+}
